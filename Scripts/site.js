@@ -74,14 +74,22 @@
   }
 
   /* ---------- Tarjeta de tienda ---------- */
+  /* Foto real del local para el fondo de la tarjeta: miniatura card.webp de la sesión de fotos;
+     si no, la primera foto del gestor (no las de catálogo «1.jpg»); si no hay, tarjeta sin foto. */
+  function cardPhoto(s) {
+    var a = [].concat(s.imgs || []).map(val).filter(Boolean), m, k;
+    for (k = 0; k < a.length; k++) { m = a[k].match(/^(.*\/)(?:altabrisa-\d+|[ab]-\d+)\.(?:webp|jpg)$/i); if (m) return m[1] + 'card.webp'; }
+    return a.length && !/\/\d+\.(?:jpe?g|png|webp)$/i.test(a[0]) ? a[0] : '';
+  }
   function cardHTML(s, i) {
     var name = val(s.name) || 'Tienda';
-    var logo = val(s.logo);
+    var logo = val(s.logo), ph = cardPhoto(s);
     var inner = logo
-      ? '<img src="' + esc(logo) + '" alt="' + esc(name) + '" loading="lazy" decoding="async">'
+      ? '<img class="store-card__logo" src="' + esc(logo) + '" alt="' + esc(name) + '" loading="lazy" decoding="async">'
       : '<span class="store-card__txt">' + esc(name) + '</span>';
-    return '<button type="button" class="store-card" data-i="' + i + '" aria-label="' + esc(name) + '">' + inner +
-      '<span class="store-card__name">' + esc(name) + '</span></button>';
+    return '<button type="button" class="store-card' + (ph ? ' has-photo' : '') + '" data-i="' + i + '" aria-label="' + esc(name) + '">' +
+      (ph ? '<img class="store-card__photo" src="' + esc(ph) + '" alt="" loading="lazy" decoding="async">' : '') +
+      '<span class="store-card__glass">' + inner + '<span class="store-card__name">' + esc(name) + '</span></span></button>';
   }
   function bindCards(ctx) {
     ctx.addEventListener('click', function (e) {
@@ -91,7 +99,10 @@
     // Logo roto → nombre en texto
     ctx.addEventListener('error', function (e) {
       var img = e.target;
-      if (img.tagName === 'IMG' && img.parentNode && img.parentNode.classList.contains('store-card')) {
+      if (img.tagName === 'IMG' && img.classList.contains('store-card__photo')) {
+        var c = img.closest('.store-card'); if (c) c.classList.remove('has-photo'); img.remove(); return;
+      }
+      if (img.tagName === 'IMG' && img.classList.contains('store-card__logo')) {
         var t = document.createElement('span'); t.className = 'store-card__txt'; t.textContent = img.alt;
         img.replaceWith(t);
       }
