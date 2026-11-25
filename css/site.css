@@ -591,3 +591,18 @@ textarea.field:focus { border-color: var(--ink); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .store-card__glass::before { background: rgba(255, 255, 255, .88); } }
 .store-card .store-card__logo { max-width: 84%; max-height: 58px; }
 @media (max-width: 767px) { .store-card .store-card__logo { max-height: 44px; } }
+
+/* ---------- 25-nov-2026: etiqueta del directorio pequeña y discreta (no tapa la foto de la tienda) ---------- */
+.store-card.has-photo { justify-content: flex-start; }
+.store-card.has-photo::after { background: linear-gradient(180deg, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, .18) 100%); }
+.store-card.has-photo .store-card__glass { width: auto; max-width: calc(100% - 20px); margin: 10px; padding: 6px 10px 5px; gap: 0; align-items: flex-start; }
+.store-card.has-photo .store-card__glass::before { background: rgba(255, 255, 255, .84); border: 0; }
+.store-card.has-photo .store-card__logo, .store-card.has-photo .store-card__txt { display: none; }
+.store-card.has-photo .store-card__glass .store-card__name {
+  display: block; max-width: 100%; font-size: .58rem; letter-spacing: .16em; text-align: left;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+@media (max-width: 767px) {
+  .store-card.has-photo .store-card__glass { margin: 8px; padding: 5px 7px 4px; }
+  .store-card.has-photo .store-card__glass .store-card__name { font-size: .52rem; letter-spacing: .1em; }
+}
