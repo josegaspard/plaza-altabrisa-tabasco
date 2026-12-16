@@ -20,11 +20,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261125b">
+<link rel="stylesheet" href="css/site.css?v=20261216">
 <link rel="preload" as="image" href="images/home/slot-1.jpg" media="(min-width: 768px)">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ShoppingCenter","name":"Plaza Altabrisa Tabasco","slogan":"Luxury Fashion Mall","description":"Plaza Altabrisa Tabasco es el centro comercial más grande y exclusivo del Sureste Mexicano.","url":"https://altabrisatabasco.com.mx/","image":"https://altabrisatabasco.com.mx/images/home/slot-1.jpg","logo":"https://altabrisatabasco.com.mx/images/logo.png","telephone":"+529932535114","email":"w.hernandez@incarso.com","address":{"@type":"PostalAddress","streetAddress":"Circuito Interior Carlos Pellicer Cámara Num. 501 Plaza Altabrisa, Col. Plutarco Elias Calles","postalCode":"86170","addressLocality":"Villahermosa","addressRegion":"Tabasco","addressCountry":"MX"},"sameAs":["https://www.facebook.com/altabrisatabascomx","https://www.instagram.com/plazaaltabrisatabasco","https://twitter.com/plaza_altabrisa"]}
 </script>
+<link rel="stylesheet" href="css/homologa.css?v=20261216">
 </head>
 <body>
 
@@ -43,185 +44,27 @@
 </header>
 
 <main>
-  <section class="hero" aria-label="Portada">
-    <div class="hero__aside">
-      <span class="kicker">Villahermosa · Tabasco</span>
-      <div>
-        <h1 class="hero__title">Plaza Altabrisa Tabasco</h1>
-        <p class="hero__lema">Luxury Fashion Mall</p>
-      </div>
-      <div class="hero__actions">
-        <a class="btn" href="directorio.html">Directorio</a>
-        <a class="btn btn--ghost" href="mapa.html">Mapa</a>
-      </div>
-    </div>
-    <div class="hero__frame framed">
-      <picture class="hero__media">
-        <source media="(max-width: 767px)" srcset="images/home/slot-1-mob.jpg">
-        <img src="images/home/slot-1.jpg" alt="Domo y atrio central de Plaza Altabrisa Tabasco" width="1600" height="900" fetchpriority="high" style="object-position:center 45%">
-      </picture>
+  <section class="h-hero" aria-label="Portada">
+    <picture><source media="(max-width: 767px)" srcset="images/home/slot-1-mob.jpg"><img src="images/home/slot-1.jpg" alt="Domo y atrio central de Plaza Altabrisa Tabasco" width="2048" height="915" fetchpriority="high"></picture>
+    <div class="h-hero__txt"><h1 class="h-hero__title" data-cc="nombre">Plaza Altabrisa Tabasco</h1><p class="h-hero__lema">Luxury Fashion Mall</p></div>
+  </section>
+
+  <section class="h-split">
+    <div class="h-split__img"><img src="images/home/slot-2.jpg" alt="Interior de Plaza Altabrisa Tabasco" width="1270" height="956" loading="lazy"></div>
+    <div class="h-split__txt reveal">
+      <h2 class="h-split__title">La plaza</h2>
+      <p class="h-split__text" data-cc="descripcion">Plaza Altabrisa Tabasco es el centro comercial más grande y exclusivo del Sureste Mexicano. Es un espacio donde se ha logrado fusionar una arquitectura moderna y el mejor nivel de funcionalidad acorde a nuestro tiempo, generando así un ambiente cosmopolita no solo para la moda sino para el buen comer y el buen vivir. Ubicada en una de las zonas de mayor plusvalía de Villahermosa, este centro comercial trae para ti más de 200 firmas de prestigio, restaurantes, cines platino, food court y una gran variedad de servicios y entretenimiento.</p>
+      <a class="link-line" href="directorio.html">Directorio</a>
     </div>
   </section>
 
-  <section class="facts-strip">
-    <div class="wrap">
-      <div class="facts">
-        <div class="fact">
-          <span class="fact__label">Dirección</span>
-          <span class="fact__value" data-cc="direccion-corta">Circuito Interior Carlos Pellicer Cámara Num. 501 Plaza Altabrisa, Col. Plutarco Elias Calles</span>
-        </div>
-        <div class="fact">
-          <span class="fact__label">Teléfono</span>
-          <span class="fact__value"><a data-cc="telefono" href="tel:9932535114">993 253 5114</a></span>
-        </div>
-        <div class="fact">
-          <span class="fact__label">Directorio</span>
-          <a class="fact__value" href="directorio.html" data-cc="tiendas">122 tiendas</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <a class="h-full" href="mapa.html" aria-label="Mapa de Plaza Altabrisa Tabasco"><img src="images/home/slot-3.jpg" alt="Niveles y tiendas de Plaza Altabrisa Tabasco" width="2048" height="792" loading="lazy"></a>
 
-  <section class="section">
-    <div class="wrap intro">
-      <div class="reveal">
-        <h2 class="intro__title">La plaza</h2>
-      </div>
-      <div class="reveal" style="--d:.12s">
-        <p class="intro__text" data-cc="descripcion">Plaza Altabrisa Tabasco es el centro comercial más grande y exclusivo del Sureste Mexicano. Es un espacio donde se ha logrado fusionar una arquitectura moderna y el mejor nivel de funcionalidad acorde a nuestro tiempo, generando así un ambiente cosmopolita no solo para la moda sino para el buen comer y el buen vivir. Ubicada en una de las zonas de mayor plusvalía de Villahermosa, este centro comercial trae para ti más de 200 firmas de prestigio, restaurantes, cines platino, food court y una gran variedad de servicios y entretenimiento.</p>
-        <a class="link-line" href="contacto.html">Cómo llegar</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top:0">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <h2 class="h-section">Explora</h2>
-      </div>
-      <div class="access">
-        <a class="access__item reveal" href="directorio.html">
-          <div class="access__img"><img src="images/home/slot-2.jpg" alt="Pasillo interior de Plaza Altabrisa Tabasco" width="1200" height="675" loading="lazy"></div>
-          <span class="access__name">Directorio</span>
-        </a>
-        <a class="access__item reveal" href="mapa.html" style="--d:.15s">
-          <div class="access__img"><img src="images/home/slot-3.jpg" alt="Vista aérea de Plaza Altabrisa Tabasco" width="1200" height="675" loading="lazy" class="pos-edificio"></div>
-          <span class="access__name">Mapa</span>
-        </a>
-        <a class="access__item reveal" href="eventosypromociones.html">
-          <div class="access__img"><img src="images/home/slot-4.jpg" alt="Niveles y tiendas de Plaza Altabrisa Tabasco" width="1200" height="465" class="pos-derecha" loading="lazy"></div>
-          <span class="access__name">Eventos y Promociones</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--mist" aria-labelledby="galTitle">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <span class="kicker">La plaza</span>
-          <h2 class="h-section" id="galTitle">Fotos</h2>
-        </div>
-        <a class="link-line" href="mapa.html">Ver el mapa</a>
-      </div>
-      <div class="gallery">
-        <figure class="gallery__item reveal" data-lb="images/galeria/g-01-2048.webp">
-          <img src="images/galeria/g-01-1280.webp" srcset="images/galeria/g-01-640.webp 640w, images/galeria/g-01-1280.webp 1280w, images/galeria/g-01-2048.webp 2048w" sizes="(max-width: 560px) 50vw, (max-width: 980px) 50vw, 33vw" width="1200" height="800" loading="lazy" alt="Escaleras eléctricas de Plaza Altabrisa Tabasco">
-        </figure>
-        <figure class="gallery__item reveal" data-lb="images/galeria/g-48-2048.webp">
-          <img src="images/galeria/g-48-1280.webp" srcset="images/galeria/g-48-640.webp 640w, images/galeria/g-48-1280.webp 1280w, images/galeria/g-48-2048.webp 2048w" sizes="(max-width: 560px) 50vw, (max-width: 980px) 50vw, 33vw" width="1200" height="800" loading="lazy" alt="Niveles de tiendas de Plaza Altabrisa Tabasco">
-        </figure>
-        <figure class="gallery__item reveal" data-lb="images/galeria/g-168-2048.webp">
-          <img src="images/galeria/g-168-1280.webp" srcset="images/galeria/g-168-640.webp 640w, images/galeria/g-168-1280.webp 1280w, images/galeria/g-168-2048.webp 2048w" sizes="(max-width: 560px) 50vw, (max-width: 980px) 50vw, 33vw" width="1200" height="800" loading="lazy" alt="Domo central y niveles de Plaza Altabrisa Tabasco">
-        </figure>
-        <figure class="gallery__item reveal" data-lb="images/galeria/g-19-2048.webp">
-          <img src="images/galeria/g-19-1280.webp" srcset="images/galeria/g-19-640.webp 640w, images/galeria/g-19-1280.webp 1280w, images/galeria/g-19-2048.webp 2048w" sizes="(max-width: 560px) 50vw, (max-width: 980px) 50vw, 33vw" width="1200" height="800" loading="lazy" alt="Escaparates de Plaza Altabrisa Tabasco">
-        </figure>
-        <figure class="gallery__item reveal" data-lb="images/galeria/g-171-2048.webp">
-          <img src="images/galeria/g-171-1280.webp" srcset="images/galeria/g-171-640.webp 640w, images/galeria/g-171-1280.webp 1280w, images/galeria/g-171-2048.webp 2048w" sizes="(max-width: 560px) 50vw, (max-width: 980px) 50vw, 33vw" width="1200" height="800" loading="lazy" alt="Atrio circular de Plaza Altabrisa Tabasco">
-        </figure>
-        <figure class="gallery__item reveal" data-lb="images/galeria/g-105b-2048.webp">
-          <img src="images/galeria/g-105b-1280.webp" srcset="images/galeria/g-105b-640.webp 640w, images/galeria/g-105b-1280.webp 1280w, images/galeria/g-105b-2048.webp 2048w" sizes="(max-width: 560px) 50vw, (max-width: 980px) 50vw, 33vw" width="1200" height="800" loading="lazy" alt="Zona de restaurantes de Plaza Altabrisa Tabasco">
-        </figure>
-      </div>
-      <h3 class="galeria-sub reveal">Tiendas y restaurantes</h3>
-      <div class="tiendas-fotos">
-        <figure class="gallery__item tienda-foto reveal" data-lb="images/galeria/t-liverpool-1280.webp">
-          <img src="images/galeria/t-liverpool-640.webp" srcset="images/galeria/t-liverpool-640.webp 640w, images/galeria/t-liverpool-1280.webp 1280w" sizes="(max-width: 560px) 50vw, 33vw" width="1280" height="720" loading="lazy" alt="Liverpool en Plaza Altabrisa Tabasco">
-          <figcaption class="tienda-foto__cap">Liverpool</figcaption>
-        </figure>
-        <figure class="gallery__item tienda-foto reveal" data-lb="images/galeria/t-sanborns-1280.webp">
-          <img src="images/galeria/t-sanborns-640.webp" srcset="images/galeria/t-sanborns-640.webp 640w, images/galeria/t-sanborns-1280.webp 1280w" sizes="(max-width: 560px) 50vw, 33vw" width="1280" height="720" loading="lazy" alt="Sanborns en Plaza Altabrisa Tabasco">
-          <figcaption class="tienda-foto__cap">Sanborns</figcaption>
-        </figure>
-        <figure class="gallery__item tienda-foto reveal" data-lb="images/galeria/t-sears-1280.webp">
-          <img src="images/galeria/t-sears-640.webp" srcset="images/galeria/t-sears-640.webp 640w, images/galeria/t-sears-1280.webp 1280w" sizes="(max-width: 560px) 50vw, 33vw" width="1280" height="720" loading="lazy" alt="Sears en Plaza Altabrisa Tabasco">
-          <figcaption class="tienda-foto__cap">Sears</figcaption>
-        </figure>
-        <figure class="gallery__item tienda-foto reveal" data-lb="images/galeria/t-cacao-nativa-1280.webp">
-          <img src="images/galeria/t-cacao-nativa-640.webp" srcset="images/galeria/t-cacao-nativa-640.webp 640w, images/galeria/t-cacao-nativa-1280.webp 1280w" sizes="(max-width: 560px) 50vw, 33vw" width="1280" height="720" loading="lazy" alt="Cacao Nativa en Plaza Altabrisa Tabasco">
-          <figcaption class="tienda-foto__cap">Cacao Nativa</figcaption>
-        </figure>
-        <figure class="gallery__item tienda-foto reveal" data-lb="images/galeria/t-go-ramen-1280.webp">
-          <img src="images/galeria/t-go-ramen-640.webp" srcset="images/galeria/t-go-ramen-640.webp 640w, images/galeria/t-go-ramen-1280.webp 1280w" sizes="(max-width: 560px) 50vw, 33vw" width="1280" height="720" loading="lazy" alt="Go Ramen en Plaza Altabrisa Tabasco">
-          <figcaption class="tienda-foto__cap">Go Ramen</figcaption>
-        </figure>
-        <figure class="gallery__item tienda-foto reveal" data-lb="images/galeria/t-manila-garden-1280.webp">
-          <img src="images/galeria/t-manila-garden-640.webp" srcset="images/galeria/t-manila-garden-640.webp 640w, images/galeria/t-manila-garden-1280.webp 1280w" sizes="(max-width: 560px) 50vw, 33vw" width="1280" height="720" loading="lazy" alt="Manila Garden en Plaza Altabrisa Tabasco">
-          <figcaption class="tienda-foto__cap">Manila Garden</figcaption>
-        </figure>
-        <figure class="gallery__item tienda-foto reveal" data-lb="images/galeria/t-la-creperia-1280.webp">
-          <img src="images/galeria/t-la-creperia-640.webp" srcset="images/galeria/t-la-creperia-640.webp 640w, images/galeria/t-la-creperia-1280.webp 1280w" sizes="(max-width: 560px) 50vw, 33vw" width="1280" height="720" loading="lazy" alt="La Crepería en Plaza Altabrisa Tabasco">
-          <figcaption class="tienda-foto__cap">La Crepería</figcaption>
-        </figure>
-        <figure class="gallery__item tienda-foto reveal" data-lb="images/galeria/t-good-tea-1280.webp">
-          <img src="images/galeria/t-good-tea-640.webp" srcset="images/galeria/t-good-tea-640.webp 640w, images/galeria/t-good-tea-1280.webp 1280w" sizes="(max-width: 560px) 50vw, 33vw" width="1280" height="720" loading="lazy" alt="Good Tea en Plaza Altabrisa Tabasco">
-          <figcaption class="tienda-foto__cap">Good Tea</figcaption>
-        </figure>
-        <figure class="gallery__item tienda-foto reveal" data-lb="images/galeria/t-santa-clara-1280.webp">
-          <img src="images/galeria/t-santa-clara-640.webp" srcset="images/galeria/t-santa-clara-640.webp 640w, images/galeria/t-santa-clara-1280.webp 1280w" sizes="(max-width: 560px) 50vw, 33vw" width="1280" height="720" loading="lazy" alt="Santa Clara en Plaza Altabrisa Tabasco">
-          <figcaption class="tienda-foto__cap">Santa Clara</figcaption>
-        </figure>
-        <figure class="gallery__item tienda-foto reveal" data-lb="images/galeria/t-karukay-1280.webp">
-          <img src="images/galeria/t-karukay-640.webp" srcset="images/galeria/t-karukay-640.webp 640w, images/galeria/t-karukay-1280.webp 1280w" sizes="(max-width: 560px) 50vw, 33vw" width="1280" height="720" loading="lazy" alt="Karukay Sushi en Plaza Altabrisa Tabasco">
-          <figcaption class="tienda-foto__cap">Karukay Sushi</figcaption>
-        </figure>
-        <figure class="gallery__item tienda-foto reveal" data-lb="images/galeria/t-ensaladetti-1280.webp">
-          <img src="images/galeria/t-ensaladetti-640.webp" srcset="images/galeria/t-ensaladetti-640.webp 640w, images/galeria/t-ensaladetti-1280.webp 1280w" sizes="(max-width: 560px) 50vw, 33vw" width="1280" height="720" loading="lazy" alt="Ensaladetti en Plaza Altabrisa Tabasco">
-          <figcaption class="tienda-foto__cap">Ensaladetti</figcaption>
-        </figure>
-        <figure class="gallery__item tienda-foto reveal" data-lb="images/galeria/t-kfc-1280.webp">
-          <img src="images/galeria/t-kfc-640.webp" srcset="images/galeria/t-kfc-640.webp 640w, images/galeria/t-kfc-1280.webp 1280w" sizes="(max-width: 560px) 50vw, 33vw" width="1280" height="720" loading="lazy" alt="KFC en Plaza Altabrisa Tabasco">
-          <figcaption class="tienda-foto__cap">KFC</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--mist" data-firmas hidden>
-    <div class="wrap">
-      <div class="section-head reveal">
-        <div>
-          <span class="kicker">Directorio</span>
-          <h2 class="h-section">Firmas</h2>
-        </div>
-        <a class="link-line" href="directorio.html">Ver directorio</a>
-      </div>
-      <div class="firmas" id="firmas"></div>
-    </div>
-  </section>
-
-  <section class="section" data-featured hidden>
-    <div class="wrap">
-      <div class="section-head">
-        <div>
-          <span class="kicker">Directorio</span>
-          <h2 class="h-section">Marcas</h2>
-        </div>
-        <a class="link-line" href="directorio.html">Ver directorio</a>
-      </div>
-      <div class="brands" id="featuredBrands" data-max="12"></div>
+  <section class="h-full h-full--txt">
+    <img src="images/home/slot-4.jpg" alt="Pasillos de Plaza Altabrisa Tabasco" width="2048" height="819" loading="lazy">
+    <div class="h-full__txt reveal">
+      <h2 class="h-full__title">Moda, buen comer y buen vivir</h2>
+      <a class="link-line" href="eventosypromociones.html">Eventos y Promociones</a>
     </div>
   </section>
 </main>
@@ -229,7 +72,14 @@
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-top">
-      <a class="footer-logo" href="index.html" aria-label="Plaza Altabrisa Tabasco, inicio"><img src="images/logo-blanco.png" alt="Plaza Altabrisa Tabasco" width="243" height="83" loading="lazy"></a>
+      <div class="footer-brand">
+        <a class="footer-logo" href="index.html" aria-label="Plaza Altabrisa Tabasco, inicio"><img src="images/logo-blanco.png" alt="Plaza Altabrisa Tabasco" width="243" height="83" loading="lazy"></a>
+        <div class="footer-contact">
+          <p data-cc="direccion">Circuito Interior Carlos Pellicer Cámara Num. 501 Plaza Altabrisa, Col. Plutarco Elias Calles, C.P. 86170, Villahermosa, Centro, Tabasco.</p>
+          <p>Tel. <a data-cc="telefono" href="tel:9932535114">993 253 5114</a> · <a data-cc="telefono2" href="tel:9932535116">993 253 5116</a></p>
+          <p><a href="mailto:informacion.comercial@incarso.com">informacion.comercial@incarso.com</a></p>
+        </div>
+      </div>
       <nav class="footer-nav" aria-label="Pie">
         <span class="footer-title">Navegación</span>
         <a href="index.html">Inicio</a>
@@ -238,51 +88,18 @@
         <a href="eventosypromociones.html">Eventos y Promociones</a>
         <a href="contacto.html">Contacto</a>
       </nav>
-      <div class="footer-contact">
-        <span class="footer-title" data-cc="nombre">Plaza Altabrisa Tabasco</span>
-        <p data-cc="direccion">Circuito Interior Carlos Pellicer Cámara Num. 501 Plaza Altabrisa, Col. Plutarco Elias Calles, C.P. 86170, Villahermosa, Centro, Tabasco.</p>
-        <p>Tel. <a data-cc="telefono" href="tel:9932535114">993 253 5114</a> · <a data-cc="telefono2" href="tel:9932535116">993 253 5116</a></p>
-        <p><a data-cc="email" href="mailto:w.hernandez@incarso.com">w.hernandez@incarso.com</a></p>
-      </div>
-      <div class="footer-social">
-        <span class="footer-title">Síguenos</span>
-        <div class="social">
+    </div>
+    <div class="footer-bottom">
+      <div class="social">
           <a href="https://www.facebook.com/altabrisatabascomx" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a>
           <a href="https://www.instagram.com/plazaaltabrisatabasco" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c-.1-1.6-.4-3-1.6-4.2S17.6 2.2 16 2.1C14.4 2 9.6 2 8 2.1 6.4 2.2 5 2.5 3.8 3.7S2.2 6.4 2.1 8C2 9.6 2 14.4 2.1 16c.1 1.6.4 3 1.6 4.2s2.6 1.5 4.2 1.6c1.6.1 6.4.1 8 0 1.6-.1 3-.4 4.2-1.6s1.5-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zm-2.1 9.8a3.2 3.2 0 0 1-1.8 1.8c-1.3.5-4.3.4-5.6.4s-4.4.1-5.6-.4a3.2 3.2 0 0 1-1.8-1.8c-.5-1.3-.4-4.3-.4-5.6s-.1-4.4.4-5.6A3.2 3.2 0 0 1 6.8 4.6C8 4.1 11 4.2 12.4 4.2s4.4-.1 5.6.4a3.2 3.2 0 0 1 1.8 1.8c.5 1.3.4 4.3.4 5.6s.1 4.4-.4 5.6z"/></svg></a>
           <a href="https://twitter.com/plaza_altabrisa" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a>
         </div>
-      </div>
     </div>
-    <div class="footer-bottom" aria-hidden="true"></div>
   </div>
 </footer>
 
-<script src="Scripts/stores.js?v=20261125b"></script>
-<script>
-/* Galería de firmas: fotos a color del directorio (sale de STORES; se oculta si no hay fotos) */
-(function () {
-  var box = document.getElementById('firmas');
-  if (!box || typeof STORES === 'undefined') return;
-  var pref = ['GUESS', 'BERSHKA', 'CUADRA', 'CRISTAL JOYAS', 'DOROTHY GAYNOR', 'BEN AND FRANK'];
-  var withImg = STORES.filter(function (s) { return s && s.img && s.name; });
-  var pick = pref.map(function (n) { return withImg.filter(function (s) { return String(s.name).toUpperCase() === n; })[0]; }).filter(Boolean);
-  withImg.forEach(function (s) { if (pick.length < 6 && pick.indexOf(s) < 0) pick.push(s); });
-  if (!pick.length) return;
-  pick.forEach(function (s, i) {
-    var b = document.createElement('button');
-    b.type = 'button'; b.className = 'firma reveal'; b.style.setProperty('--d', (i % 3) * 0.12 + 's');
-    b.setAttribute('aria-label', s.name); b.setAttribute('data-tienda', String(s.name).toLowerCase().replace(/[^a-z0-9]+/g, '-'));
-    var img = document.createElement('img'); img.src = s.img; img.alt = s.name; img.loading = 'lazy'; img.decoding = 'async';
-    var lab = document.createElement('span'); lab.className = 'firma__label';
-    var nm = document.createElement('span'); nm.className = 'firma__name'; nm.textContent = s.name; lab.appendChild(nm);
-    if (s.cat) { var ct = document.createElement('span'); ct.className = 'firma__cat'; ct.textContent = s.cat; lab.appendChild(ct); }
-    b.appendChild(img); b.appendChild(lab);
-    b.addEventListener('click', function () { if (window.openStore) window.openStore(s); });
-    box.appendChild(b);
-  });
-  box.closest('[data-firmas]').hidden = false;
-})();
-</script>
+<script src="Scripts/stores.js?v=20261216"></script>
 <script>
 /* Galería: lightbox propio (reutiliza las clases .lightbox; no toca site.js) */
 (function(){
@@ -325,6 +142,6 @@
 })();
 </script>
 
-<script src="Scripts/site.js?v=20261125b" defer></script>
+<script src="Scripts/site.js?v=20261216" defer></script>
 </body>
 </html>

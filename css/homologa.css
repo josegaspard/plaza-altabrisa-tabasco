@@ -1,0 +1,121 @@
+/* Homologación con Plaza Carso (16-dic-2026, comentarios de Carso por lámina).
+   Se carga DESPUÉS de site.css en todas las páginas. Misma hoja en Villahermosa y Mérida: solo cambian los tonos de :root.
+   - Ninguna página en blanco: fondo de la familia Carso en tono gris propio de cada plaza.
+   - Portada como Carso: foto grande a sangre, bloque foto + frase, foto completa, foto completa con frase.
+   - Cabeceras internas como Carso: banda de foto con el título encima.
+   - Directorio solo logos en blanco y negro; al pasar, fondo negro y logo blanco. Pestañas centradas.
+   - Pie como Carso: datos de contacto discretos bajo el logotipo, navegación a la derecha, redes abajo. */
+
+body, .site-header, .dir-bar, .map-wrap, .e-card, .store-card, .section--mist { background-color: var(--bg); }
+.site-header { background: color-mix(in srgb, var(--bg) 96%, transparent); }
+.section--mist, .ct-map-section { background: var(--bg-2); }
+@media (max-width: 979px) { .nav { background: var(--bg); } }
+
+/* Menú más legible (mismo menú, misma posición) */
+.nav a { font-size: .8rem; letter-spacing: .16em; }
+@media (max-width: 979px) { .nav a { font-size: clamp(1.6rem, 7vw, 2.2rem); letter-spacing: -.01em; font-weight: 400; } }
+
+/* ---------- Portada ---------- */
+.h-hero { position: relative; height: calc(100svh - var(--hh)); min-height: 460px; max-height: 920px; overflow: hidden; color: #fff; }
+.h-hero picture, .h-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.h-hero img { filter: var(--photo); }
+.h-hero::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .22); pointer-events: none; }
+.h-hero__txt { position: absolute; z-index: 2; right: var(--gutter); bottom: clamp(32px, 7vw, 96px); left: var(--gutter); text-align: right; }
+.h-hero__title { color: #fff !important; font-size: var(--fs-hero); font-weight: 300; line-height: 1.02; letter-spacing: -.01em; text-shadow: 0 1px 24px rgba(0, 0, 0, .25); }
+.h-hero__lema { margin: var(--s3) 0 0; font-family: var(--f-display); font-weight: 400; font-size: var(--fs-md); letter-spacing: .08em; color: #fff; }
+
+.h-split { display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(380px, 38vw, 600px); }
+.h-split__img { position: relative; overflow: hidden; }
+.h-split__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--photo); }
+.h-split__txt { display: flex; flex-direction: column; justify-content: center; padding: clamp(32px, 6vw, 96px); background: var(--bg-2); }
+.h-split__title { font-size: var(--fs-xl); font-weight: 300; line-height: 1.12; letter-spacing: -.01em; margin-bottom: var(--s5); max-width: 18ch; }
+.h-split__text { font-family: var(--f-display); font-weight: 300; font-size: var(--fs-md); line-height: 1.6; color: var(--ink-soft); max-width: 46ch; margin-bottom: var(--s5); }
+.h-split .link-line { align-self: flex-start; }
+
+.h-full { position: relative; display: block; overflow: hidden; height: clamp(320px, 42vw, 680px); }
+.h-full img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: var(--photo); transition: transform 1.6s var(--ease-out); }
+a.h-full:hover img { transform: scale(1.03); }
+.h-full--txt { color: #fff; }
+.h-full--txt::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .34); pointer-events: none; }
+.h-full__txt { position: absolute; z-index: 2; left: var(--gutter); bottom: clamp(32px, 6vw, 88px); max-width: 640px; }
+.h-full__title { color: #fff !important; font-size: var(--fs-xl); font-weight: 300; line-height: 1.1; letter-spacing: -.01em; margin-bottom: var(--s4); }
+.h-full__txt .link-line { color: #fff; }
+@media (max-width: 767px) {
+  .h-hero { height: 72svh; min-height: 420px; }
+  .h-hero__txt { text-align: left; }
+  .h-split { grid-template-columns: 1fr; }
+  .h-split__img { min-height: 300px; }
+}
+
+/* ---------- Cabecera de páginas internas (banda de foto con el título, como Carso) ---------- */
+.page-hero { position: relative; display: flex; align-items: flex-end; min-height: clamp(260px, 30vw, 420px); padding: 0; overflow: hidden; color: #fff; }
+.page-hero > .wrap { position: relative; z-index: 2; padding-bottom: clamp(28px, 3.6vw, 52px); }
+.page-hero .kicker { display: none; }
+.page-hero__title, .page-hero .page-hero__title { color: #fff !important; font-size: clamp(2.6rem, 1.6rem + 3.4vw, 5rem); font-weight: 300; line-height: 1.04; letter-spacing: -.01em; text-transform: none; margin: 0; }
+.page-hero__media { position: absolute !important; inset: 0; width: 100% !important; max-width: none !important; height: auto !important; margin: 0 !important; z-index: 0; background-size: cover; background-position: center 55%; }
+.page-hero__media::after { inset: 0 !important; border: 0 !important; background: rgba(0, 0, 0, .36); }
+
+/* ---------- Directorio: logos en blanco y negro, pestañas centradas ---------- */
+.dir-bar { border-bottom: 0; margin-top: 0; }
+.dir-bar .wrap { justify-content: center; flex-direction: column; gap: 8px; padding-top: var(--s4); }
+.dir-bar .tabs { justify-content: center; margin: 0 auto; }
+.dir-bar .search { flex: none; width: min(320px, 100%); margin: 0 auto var(--s3); }
+.dir-count { display: none; }
+.dir-grid { grid-template-columns: repeat(5, 1fr); gap: clamp(10px, 1.4vw, 20px); border: 0; margin-top: var(--s5); }
+@media (max-width: 1099px) { .dir-grid { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 767px) { .dir-grid { grid-template-columns: repeat(2, 1fr); } }
+.store-card, .store-card:not(.has-photo) { align-items: center; justify-content: center; border: 1px solid var(--line-strong); background: var(--bg); isolation: isolate; transition: background .3s var(--ease), border-color .3s var(--ease); }
+.store-card::before { display: none; }
+.store-card__glass, .store-card:not(.has-photo) .store-card__glass { position: static; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; margin: 0; padding: 12%; background: none; border: 0; }
+.store-card__glass::before, .store-card:not(.has-photo) .store-card__glass::before { display: none; }
+.store-card .store-card__logo { max-width: 100%; max-height: 72%; filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; transition: filter .3s var(--ease); }
+.store-card .store-card__name { display: none; }
+.store-card__txt, .store-card__glass .store-card__txt { padding: 0; font-family: var(--f-display); font-weight: 400; font-size: var(--fs-sm); letter-spacing: .12em; text-transform: uppercase; color: var(--ink); line-height: 1.3; }
+.store-card:hover, .store-card:focus-visible { background: #000; border-color: #000; }
+.store-card:hover .store-card__logo, .store-card:focus-visible .store-card__logo { filter: grayscale(1) invert(1) contrast(1.3); mix-blend-mode: screen; transform: none; }
+.store-card:hover .store-card__txt, .store-card:focus-visible .store-card__txt { color: #fff; }
+
+/* ---------- Eventos y promociones: títulos centrados como Carso ---------- */
+.pub-h2 { text-align: center; border-bottom: 0; padding-bottom: 0; }
+.pub-empty { text-align: center; }
+
+/* ---------- Contacto como Carso: Información (teléfono, correo, horario) + formulario; renta de locales ---------- */
+.ct-carso { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+.ct-label { display: block; font-family: var(--f-display); font-weight: 500; font-size: var(--fs-xs); letter-spacing: var(--track); text-transform: uppercase; color: var(--grey-text); margin-bottom: var(--s4); }
+.ct-items { display: grid; gap: var(--s4); margin: 0 0 var(--s5); }
+.ct-item { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: center; }
+.ct-ico { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line-strong); color: var(--ink); }
+.ct-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+.ct-item dt { font-family: var(--f-display); font-weight: 500; font-size: var(--fs-xs); letter-spacing: var(--track); text-transform: uppercase; color: var(--grey-text); }
+.ct-item dd { margin: 2px 0 0; color: var(--ink); }
+.ct-item dd a { display: inline-block; padding-block: 10px; margin-block: -10px; }
+.ct-item dd a + a { margin-left: 14px; }
+.ct-card { background: var(--bg-2); border: 1px solid var(--line); padding: clamp(24px, 3.6vw, 48px); }
+.ct-card .h-section { font-size: var(--fs-lg); font-weight: 300; margin-bottom: var(--s4); }
+.ct-rent { margin-top: var(--s7); }
+.ct-rent .h-section { font-size: var(--fs-xl); margin-bottom: var(--s5); }
+.ct-chips { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: var(--s5); }
+.ct-chip { display: grid; padding: 14px 18px; border: 1px solid var(--line-strong); background: var(--bg); min-height: 44px; }
+.ct-chip span:first-child { font-family: var(--f-display); font-weight: 500; font-size: var(--fs-xs); letter-spacing: var(--track); text-transform: uppercase; color: var(--grey-text); }
+.ct-chip:hover { border-color: var(--ink); }
+.ct-firma { margin: var(--s4) 0 0; font-family: var(--f-display); font-weight: 500; font-size: var(--fs-xs); letter-spacing: var(--track); text-transform: uppercase; color: var(--grey-text); }
+.ct-map-section .map-embed { height: clamp(320px, 42vw, 520px); }
+@media (max-width: 899px) { .ct-carso, .ct-chips { grid-template-columns: 1fr; } }
+
+/* ---------- Pie como Carso ---------- */
+.footer-top { grid-template-columns: 1.4fr 1fr; }
+.footer-brand .footer-logo img { height: 56px; }
+.footer-brand .footer-contact { margin-top: var(--s4); font-size: var(--fs-xs); line-height: 1.8; color: var(--grey); max-width: 44ch; }
+.footer-brand .footer-contact p { margin: 0; }
+.footer-brand .footer-contact a { padding: 0; margin: 0; }
+.footer-nav { justify-self: end; min-width: 200px; }
+.footer-nav a { font-size: var(--fs-sm); padding: 6px 0; }
+.footer-bottom { display: flex; justify-content: flex-end; padding-top: var(--s4); }
+.footer-bottom .social { gap: 6px; }
+@media (max-width: 767px) { .footer-top { grid-template-columns: 1fr; } .footer-nav { justify-self: start; } .footer-bottom { justify-content: flex-start; } }
+.ct-card.ct-rent { display: block; grid-template-columns: none; }
+.ct-rent .form { max-width: none; }
+.ct-info .h-section, .ct-form .h-section { margin-top: 0; }
+
+/* Tonos de Plaza Altabrisa Tabasco */
+:root { --bg: #f2f2f0; --bg-2: #e8e8e6; }

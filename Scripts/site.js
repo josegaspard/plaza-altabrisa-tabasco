@@ -86,7 +86,7 @@
   }
   function cardHTML(s, i) {
     var name = val(s.name) || 'Tienda';
-    var logo = val(s.logo), ph = cardPhoto(s);
+    var logo = val(s.logo), ph = ''; /* 16-dic: solo logos, como Carso */
     var inner = logo
       ? '<img class="store-card__logo" src="' + esc(logo) + '" alt="' + esc(name) + '" loading="lazy" decoding="async">'
       : '<span class="store-card__txt">' + esc(name) + '</span>';
