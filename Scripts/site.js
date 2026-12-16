@@ -61,6 +61,39 @@
   var FAMILIA_TIENDA = { 'sunglass hut': 'Compras' };
   function familiaTienda(s) { return (s && FAMILIA_TIENDA[norm(s.name)]) || familia(s && s.cat); }
 
+
+  /* SUBCAT_16DIC: giro del gestor → subcategoría amigable (submenú del directorio) */
+  var SUBCAT = {
+    'moda damas': 'Moda dama', 'ropa interior': 'Moda dama', 'ropa de playa': 'Moda dama', 'lenceria': 'Moda dama',
+    'moda caballeros': 'Moda caballero', 'moda dama y caballero': 'Moda dama y caballero', 'moda': 'Moda dama y caballero',
+    'ninos': 'Niños y juguetes', 'moda infantil': 'Niños y juguetes', 'jugueterias': 'Niños y juguetes', 'jugueteria': 'Niños y juguetes',
+    'zapaterias': 'Zapaterías', 'zapateria': 'Zapaterías', 'deportes': 'Deportes', 'fitness': 'Deportes',
+    'accesorios': 'Accesorios y bolsas', 'bolsas': 'Accesorios y bolsas',
+    'joyerias': 'Joyerías y relojes', 'joyeria': 'Joyerías y relojes', 'joyerias y relojerias': 'Joyerías y relojes', 'relojerias': 'Joyerías y relojes',
+    'belleza': 'Belleza y perfumería', 'perfumeria': 'Belleza y perfumería', 'perfumerias': 'Belleza y perfumería',
+    'tecnologia': 'Tecnología y telefonía', 'telefonia': 'Tecnología y telefonía', 'hogar': 'Hogar y supermercado',
+    'tiendas departamentales': 'Tiendas departamentales', 'tienda departamental': 'Tiendas departamentales',
+    'supermercado': 'Hogar y supermercado', 'autoservicio': 'Hogar y supermercado',
+    'especialidades': 'Especialidades y regalos', 'regalos': 'Especialidades y regalos', 'libreria': 'Especialidades y regalos',
+    'librerias': 'Especialidades y regalos', 'mascotas': 'Especialidades y regalos',
+    'restaurantes': 'Restaurantes', 'restaurante': 'Restaurantes', 'bares': 'Restaurantes',
+    'comida rapida': 'Comida rápida', 'food court': 'Comida rápida', 'comida': 'Comida rápida',
+    'cafeterias': 'Cafeterías', 'cafeteria': 'Cafeterías', 'cafe': 'Cafeterías', 'bebidas': 'Cafeterías',
+    'helados': 'Helados y dulces', 'heladerias': 'Helados y dulces', 'postres': 'Helados y dulces', 'dulces': 'Helados y dulces',
+    'panaderias': 'Helados y dulces', 'alimentos': 'Alimentos',
+    'bancos': 'Bancos', 'banco': 'Bancos', 'cajeros': 'Bancos', 'opticas': 'Ópticas', 'optica': 'Ópticas',
+    'salud': 'Salud', 'farmacias': 'Salud', 'farmacia': 'Salud', 'consultorios': 'Salud',
+    'academias': 'Academias', 'academia': 'Academias', 'educacion': 'Academias',
+    'agencias de viajes': 'Agencias de viajes', 'agencia de viajes': 'Agencias de viajes',
+    'spa': 'Spa y bienestar', 'esteticas': 'Spa y bienestar', 'estetica': 'Spa y bienestar', 'gimnasios': 'Spa y bienestar', 'gimnasio': 'Spa y bienestar'
+  };
+  function subDe(s) {
+    var g = norm(s && s.cat); if (!g || g === 'undefined') return '';
+    if (familiaTienda(s) === 'Entretenimiento') return '';
+    if (norm(s.name) === 'sunglass hut') return 'Accesorios y bolsas';
+    return SUBCAT[g] || (g.charAt(0).toUpperCase() + g.slice(1));
+  }
+
   /* ---------- Menú móvil ---------- */
   function initMenu() {
     var btn = $('.menu-btn');
@@ -118,7 +151,7 @@
     if (!grid) return;
     var stores = getStores();
     var tabsBox = $('#dirTabs'), input = $('#dirSearch'), count = $('#dirCount');
-    var state = { fam: 'Todo', q: '' };
+    var state = { fam: 'Todo', q: '', sub: '' };
     var params = new URLSearchParams(location.search);
     var pCat = params.get('cat');
     if (pCat) {
@@ -141,6 +174,40 @@
         paint();
       });
     }
+    var subBox = null;
+    if (tabsBox) {
+      subBox = document.createElement('div'); subBox.className = 'subbar'; subBox.setAttribute('aria-label', 'Subcategorías');
+      tabsBox.insertAdjacentElement('afterend', subBox);
+      var subsDe = function (fam) {
+        var m = {}; stores.forEach(function (st) { if (familiaTienda(st) === fam) { var k = subDe(st); if (k) m[k] = 1; } });
+        return Object.keys(m).sort(function (a, b) { return norm(a).localeCompare(norm(b), 'es'); });
+      };
+      var drawSubs = function (fam) {
+        var subs = fam === 'Todo' ? [] : subsDe(fam);
+        subBox.hidden = subs.length < 2;
+        subBox.setAttribute('data-fam', fam);
+        subBox.innerHTML = subs.length < 2 ? '' : ['<button type="button" class="sub" data-sub="" aria-pressed="' + (fam === state.fam && !state.sub) + '">Todo ' + esc(fam.toLowerCase()) + '</button>']
+          .concat(subs.map(function (k) { return '<button type="button" class="sub" data-sub="' + esc(k) + '" aria-pressed="' + (fam === state.fam && state.sub === k) + '">' + esc(k) + '</button>'; })).join('');
+      };
+      drawSubs(state.fam);
+      var hoverOk = window.matchMedia('(hover: hover)').matches;
+      if (hoverOk) {
+        $$('.tab', tabsBox).forEach(function (t) { t.addEventListener('mouseenter', function () { drawSubs(t.getAttribute('data-fam')); }); });
+        var zone = tabsBox.parentNode;
+        zone.addEventListener('mouseleave', function () { drawSubs(state.fam); });
+      }
+      tabsBox.addEventListener('click', function () { state.sub = ''; drawSubs(state.fam); paint(); });
+      subBox.addEventListener('click', function (e) {
+        var b = e.target.closest('.sub'); if (!b) return;
+        var fam = subBox.getAttribute('data-fam');
+        if (fam !== state.fam) {
+          state.fam = fam;
+          $$('.tab', tabsBox).forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-fam') === fam ? 'true' : 'false'); });
+        }
+        state.sub = b.getAttribute('data-sub');
+        drawSubs(fam); paint();
+      });
+    }
     if (input) input.addEventListener('input', function () { state.q = norm(input.value); paint(); });
 
     var order = stores.map(function (s, i) { return i; }).sort(function (a, b) {
@@ -150,6 +217,7 @@
       var list = order.filter(function (i) {
         var s = stores[i];
         if (state.fam !== 'Todo' && familiaTienda(s) !== state.fam) return false;
+        if (state.sub && subDe(s) !== state.sub) return false;
         if (state.q && (norm(s.name) + ' ' + norm(s.cat)).indexOf(state.q) === -1) return false;
         return true;
       });

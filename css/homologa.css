@@ -117,5 +117,19 @@ a.h-full:hover img { transform: scale(1.03); }
 .ct-rent .form { max-width: none; }
 .ct-info .h-section, .ct-form .h-section { margin-top: 0; }
 
+/* Submenú del directorio: subcategorías de la familia (al pasar el ratón o al tocarla) */
+.subbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; max-width: 980px; margin: 0 auto; min-height: 44px; }
+.subbar[hidden] { display: none; }
+.sub { position: relative; min-height: 44px; padding: 0 2px; font-family: var(--f-body); font-size: var(--fs-sm); color: var(--grey-text); transition: color .2s; }
+.sub:hover, .sub[aria-pressed="true"] { color: var(--ink); }
+.sub[aria-pressed="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 8px; height: 1px; background: currentColor; }
+@media (max-width: 767px) { .subbar { justify-content: flex-start; gap: 0 16px; } }
+
+/* Mapa de contacto a lo ancho de toda la pantalla, al final (reunión 16-dic) */
+.ct-map-section { padding-bottom: 0; }
+.ct-map-section .wrap { max-width: none; padding: 0; }
+.ct-map-section .h-section { max-width: var(--maxw); margin: 0 auto var(--s5); padding: 0 var(--gutter); }
+.ct-map-section .map-embed { width: 100%; height: clamp(360px, 45vw, 560px); border: 0; }
+
 /* Tonos de Plaza Altabrisa Tabasco */
 :root { --bg: #f2f2f0; --bg-2: #e8e8e6; }
